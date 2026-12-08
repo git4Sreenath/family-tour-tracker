@@ -2,46 +2,54 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sreenath K — Software Developer</title>
-  <meta name="description" content="Portfolio of Sreenath K, Software Developer specializing in ERP systems with ASP.NET Core and SQL Server." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Family Tour Savings Tracker</title>
+  <meta name="description" content="Real-time shared family trip savings tracker in INR." />
 
-  <!-- Google Fonts: Inter & JetBrains Mono with reliable system fallbacks -->
+  <!-- Google Fonts: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
 
   <style>
     /* ==========================================================================
-       1. Design Tokens & Reset
+       1. Design Tokens & Reset (Clean Financial Emerald & Slate Palette)
        ========================================================================== */
     :root {
-      --color-canvas: #FAFAFA;
-      --color-surface: #FFFFFF;
-      --color-ink: #111827;
-      --color-muted: #4B5563;
-      --color-subtle: #6B7280;
-      --color-line: #E5E7EB;
-      --color-line-hover: #D1D5DB;
-      --color-accent: #0F172A;
-      --color-accent-hover: #1E293B;
-      --color-highlight: #2563EB;
-      --color-emerald: #10B981;
-      --color-emerald-light: #34D399;
+      --bg-page: #F1F5F9;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F8FAFC;
+      --bg-hero-start: #064E3B;
+      --bg-hero-end: #047857;
 
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
 
-      --max-width: 72rem; /* 1152px — full laptop & desktop responsive container */
-      --header-height: 64px;
-      --radius-sm: 6px;
-      --radius-md: 8px;
-      --radius-lg: 12px;
+      --accent: #059669;
+      --accent-hover: #047857;
+      --accent-soft: #ECFDF5;
+      --accent-border: #A7F3D0;
+
+      --amber-bg: #FFFBEB;
+      --amber-text: #92400E;
+      --amber-border: #FDE68A;
+
+      --danger: #DC2626;
+      --danger-soft: #FEF2F2;
+      --border: #E2E8F0;
+
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
       --radius-full: 9999px;
 
-      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06);
-      --shadow-lg: 0 10px 25px -5px rgba(15, 23, 42, 0.18), 0 4px 10px -2px rgba(15, 23, 42, 0.08);
+      --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+      --shadow-hero: 0 10px 25px -5px rgba(6, 78, 59, 0.22), 0 4px 10px -2px rgba(6, 78, 59, 0.12);
+      --shadow-modal: 0 20px 25px -5px rgba(15, 23, 42, 0.2), 0 8px 10px -6px rgba(15, 23, 42, 0.1);
     }
 
     *, *::before, *::after {
@@ -50,206 +58,25 @@
       padding: 0;
     }
 
-    html {
-      scroll-behavior: smooth;
-      font-size: 16px;
-      -webkit-text-size-adjust: 100%;
-    }
-
     body {
       font-family: var(--font-sans);
-      background-color: var(--color-canvas);
-      color: var(--color-ink);
-      line-height: 1.65;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      overflow-x: hidden;
+      padding-bottom: 3rem;
     }
 
-    ::selection {
-      background-color: #DBEAFE;
-      color: #1E3A8A;
-    }
-
-    a {
+    button, input, select {
+      font-family: inherit;
+      font-size: inherit;
       color: inherit;
-      text-decoration: none;
     }
 
     button {
-      font-family: inherit;
       cursor: pointer;
       border: none;
       background: none;
-      color: inherit;
-    }
-
-    ul {
-      list-style: none;
-    }
-
-    /* ==========================================================================
-       2. Layout Containers & Sticky Navigation
-       ========================================================================== */
-    .container {
-      width: 100%;
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: 0 1.5rem;
-    }
-
-    @media (min-width: 640px) {
-      .container {
-        padding: 0 2rem;
-      }
-    }
-
-    @media (min-width: 1024px) {
-      .container {
-        padding: 0 3rem;
-      }
-    }
-
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background-color: rgba(250, 250, 250, 0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--color-line);
-    }
-
-    .nav-bar {
-      height: var(--header-height);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .brand-monogram {
-      font-family: var(--font-mono);
-      font-size: 0.9375rem;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      color: var(--color-ink);
-      transition: color 0.2s ease;
-    }
-
-    .brand-monogram:hover {
-      color: var(--color-highlight);
-    }
-
-    .brand-dot {
-      color: var(--color-highlight);
-    }
-
-    .desktop-nav {
-      display: none;
-      align-items: center;
-      gap: 1.75rem;
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: var(--color-muted);
-    }
-
-    .desktop-nav a {
-      transition: color 0.2s ease;
-      padding: 0.25rem 0;
-      position: relative;
-    }
-
-    .desktop-nav a:hover,
-    .desktop-nav a.is-active {
-      color: var(--color-ink);
-    }
-
-    .desktop-nav a.is-active::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: -2px;
-      height: 1.5px;
-      background-color: var(--color-highlight);
-      border-radius: 2px;
-    }
-
-    .desktop-nav a.nav-contact {
-      color: var(--color-ink);
-    }
-
-    .desktop-nav a.nav-contact:hover {
-      color: var(--color-highlight);
-    }
-
-    @media (min-width: 640px) {
-      .desktop-nav {
-        display: flex;
-      }
-    }
-
-    .mobile-menu-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 44px;
-      height: 44px;
-      margin-right: -0.625rem;
-      color: var(--color-muted);
-      border-radius: var(--radius-md);
-      transition: color 0.2s ease, background-color 0.2s ease;
-    }
-
-    .mobile-menu-btn:hover {
-      color: var(--color-ink);
-      background-color: rgba(0, 0, 0, 0.04);
-    }
-
-    @media (min-width: 640px) {
-      .mobile-menu-btn {
-        display: none;
-      }
-    }
-
-    .mobile-drawer {
-      display: none;
-      background-color: var(--color-surface);
-      border-top: 1px solid var(--color-line);
-      padding: 0.875rem 1.5rem 1.375rem;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .mobile-drawer.is-open {
-      display: block;
-    }
-
-    @media (min-width: 640px) {
-      .mobile-drawer.is-open {
-        display: none;
-      }
-    }
-
-    .mobile-drawer a {
-      display: block;
-      padding: 0.75rem 0;
-      font-size: 1rem;
-      font-weight: 500;
-      color: var(--color-muted);
-      border-bottom: 1px solid var(--color-canvas);
-      transition: color 0.2s ease;
-    }
-
-    .mobile-drawer a:last-child {
-      border-bottom: none;
-    }
-
-    .mobile-drawer a:hover {
-      color: var(--color-ink);
-    }
-
-    .mobile-drawer a.nav-contact {
-      color: var(--color-highlight);
     }
 
     .hidden {
@@ -257,1609 +84,1358 @@
     }
 
     /* ==========================================================================
-       3. Hero / Profile Section
+       2. App Shell (Mobile-First Centered Column)
        ========================================================================== */
-    .hero-section {
-      padding: 3rem 0 4rem;
-      border-bottom: 1px solid var(--color-line);
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 1rem 1rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
     }
 
-    @media (min-width: 640px) {
-      .hero-section {
-        padding: 4.5rem 0 5rem;
-      }
-    }
-
-    @media (min-width: 900px) {
-      .hero-section {
-        padding: 5.5rem 0 6rem;
-      }
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 2.75rem;
+    /* ==========================================================================
+       3. Top Control Bar (Connection Status & Organizer Mode Toggle)
+       ========================================================================== */
+    .top-bar {
+      display: flex;
       align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.25rem 0;
     }
 
-    @media (min-width: 900px) {
-      .hero-grid {
-        grid-template-columns: 1.45fr 1fr;
-        gap: 3rem;
-      }
-    }
-
-    .status-badge {
+    .sync-badge {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      padding: 0.4rem 0.9rem;
+      gap: 0.4rem;
+      padding: 0.35rem 0.7rem;
       border-radius: var(--radius-full);
-      background-color: var(--color-surface);
-      border: 1px solid var(--color-line);
-      font-family: var(--font-mono);
       font-size: 0.75rem;
-      color: var(--color-muted);
-      margin-bottom: 1.375rem;
-      box-shadow: var(--shadow-xs);
+      font-weight: 500;
+      background-color: var(--accent-soft);
+      color: #065F46;
+      border: 1px solid var(--accent-border);
     }
 
-    .status-dot {
+    .sync-badge.is-demo {
+      background-color: var(--amber-bg);
+      color: var(--amber-text);
+      border-color: var(--amber-border);
+    }
+
+    .sync-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background-color: var(--color-emerald);
+      background-color: #10B981;
       flex-shrink: 0;
     }
 
-    .hero-title {
-      font-size: 2.375rem;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-      color: var(--color-ink);
-      margin-bottom: 1.125rem;
+    .sync-badge.is-demo .sync-dot {
+      background-color: #F59E0B;
     }
 
-    @media (min-width: 640px) {
-      .hero-title {
-        font-size: 3.25rem;
-        margin-bottom: 1.25rem;
-      }
-    }
-
-    @media (min-width: 1024px) {
-      .hero-title {
-        font-size: 3.5rem;
-      }
-    }
-
-    .hero-summary {
-      font-size: 0.975rem;
-      line-height: 1.75;
-      color: var(--color-muted);
-      max-width: 44rem;
-      margin-bottom: 2rem;
-      font-weight: 400;
-    }
-
-    @media (min-width: 640px) {
-      .hero-summary {
-        font-size: 1.0625rem;
-        line-height: 1.7;
-      }
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-direction: column;
-      align-items: stretch;
-      gap: 0.875rem;
-    }
-
-    @media (min-width: 640px) {
-      .hero-actions {
-        flex-direction: row;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 0.75rem;
-      }
-    }
-
-    .btn-primary {
+    .organizer-btn {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      min-height: 44px;
-      padding: 0.75rem 1.25rem;
-      border-radius: var(--radius-md);
-      background-color: var(--color-accent);
+      gap: 0.4rem;
+      min-height: 38px;
+      padding: 0.4rem 0.8rem;
+      border-radius: var(--radius-full);
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      box-shadow: var(--shadow-card);
+      transition: all 0.15s ease;
+    }
+
+    .organizer-btn:hover {
+      border-color: #CBD5E1;
+      color: var(--text-primary);
+    }
+
+    .organizer-btn.is-unlocked {
+      background-color: var(--text-primary);
+      border-color: var(--text-primary);
       color: #FFFFFF;
-      font-size: 0.9375rem;
-      font-weight: 500;
-      transition: background-color 0.2s ease, transform 0.15s ease;
     }
 
-    @media (min-width: 640px) {
-      .btn-primary {
-        min-height: auto;
-        padding: 0.65rem 1.25rem;
-        font-size: 0.875rem;
-      }
+    /* ==========================================================================
+       4. Total Pool Hero Card
+       ========================================================================== */
+    .hero-card {
+      background: linear-gradient(135deg, var(--bg-hero-start) 0%, var(--bg-hero-end) 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 1.5rem 1.375rem;
+      box-shadow: var(--shadow-hero);
+      position: relative;
+      overflow: hidden;
     }
 
-    .btn-primary:hover {
-      background-color: var(--color-accent-hover);
-    }
-
-    .btn-primary:active {
-      transform: translateY(1px);
-    }
-
-    .email-pill {
-      display: inline-flex;
+    .hero-title-row {
+      display: flex;
       align-items: center;
       justify-content: space-between;
-      width: 100%;
-      min-height: 44px;
-      background-color: var(--color-surface);
-      border: 1px solid var(--color-line);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      transition: border-color 0.2s ease;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
     }
 
-    @media (min-width: 640px) {
-      .email-pill {
-        width: auto;
-        min-height: auto;
-      }
+    .trip-title {
+      font-size: 1.125rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: #ECFDF5;
     }
 
-    .email-pill:hover {
-      border-color: var(--color-line-hover);
-    }
-
-    .email-pill-link {
-      padding: 0.7rem 0.95rem;
-      font-size: 0.875rem;
-      color: var(--color-ink);
-      transition: color 0.2s ease;
-      overflow-wrap: anywhere;
-    }
-
-    @media (min-width: 640px) {
-      .email-pill-link {
-        padding: 0.625rem 0.875rem;
-      }
-    }
-
-    .email-pill-link:hover {
-      color: var(--color-highlight);
-    }
-
-    .email-pill-copy {
+    .edit-title-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 44px;
-      min-height: 44px;
-      padding: 0.625rem 0.75rem;
-      border-left: 1px solid var(--color-line);
-      color: var(--color-subtle);
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      background-color: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
       flex-shrink: 0;
-      transition: color 0.2s ease, background-color 0.2s ease;
+      transition: background-color 0.15s ease;
     }
 
-    @media (min-width: 640px) {
-      .email-pill-copy {
-        min-width: auto;
-        min-height: auto;
-        padding: 0.625rem 0.65rem;
-      }
+    .edit-title-btn:hover {
+      background-color: rgba(255, 255, 255, 0.24);
     }
 
-    .email-pill-copy:hover {
-      color: var(--color-ink);
-      background-color: var(--color-canvas);
-    }
-
-    .hero-meta-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.75rem 1rem;
-      padding-top: 0.375rem;
-      font-size: 0.875rem;
-      color: var(--color-muted);
-    }
-
-    @media (min-width: 640px) {
-      .hero-meta-group {
-        display: inline-flex;
-        padding: 0.4rem 0.25rem;
-        gap: 0.875rem;
-      }
-    }
-
-    /* Hero Quick-Info / Technical Summary Card */
-    .hero-aside-card {
-      background-color: var(--color-surface);
-      border: 1px solid var(--color-line);
-      border-radius: var(--radius-lg);
-      padding: 1.5rem;
-      box-shadow: var(--shadow-xs);
-    }
-
-    @media (min-width: 1024px) {
-      .hero-aside-card {
-        padding: 1.75rem;
-      }
-    }
-
-    .aside-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 1rem;
-      margin-bottom: 1.125rem;
-      border-bottom: 1px solid var(--color-line);
-    }
-
-    .aside-label {
-      font-family: var(--font-mono);
+    .pool-label {
       font-size: 0.75rem;
       font-weight: 500;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--color-subtle);
+      color: #A7F3D0;
+      margin-bottom: 0.25rem;
     }
 
-    .aside-list {
-      display: flex;
-      flex-direction: column;
-      gap: 1.125rem;
-    }
-
-    @media (min-width: 640px) {
-      .aside-list {
-        gap: 0.875rem;
-      }
-    }
-
-    .aside-row {
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-    }
-
-    .aside-key {
+    .grand-total {
       font-family: var(--font-mono);
-      font-size: 0.725rem;
-      color: var(--color-subtle);
-    }
-
-    .aside-val {
-      font-size: 0.9rem;
-      font-weight: 500;
-      line-height: 1.45;
-      color: var(--color-ink);
-    }
-
-    @media (min-width: 640px) {
-      .aside-val {
-        font-size: 0.875rem;
-      }
-    }
-
-    .meta-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      min-height: 36px;
-      transition: color 0.2s ease;
-    }
-
-    @media (min-width: 640px) {
-      .meta-item {
-        min-height: auto;
-      }
-    }
-
-    button.meta-item:hover {
-      color: var(--color-ink);
-    }
-
-    .meta-divider {
-      color: var(--color-line);
-      user-select: none;
-    }
-
-    .mono-text {
-      font-family: var(--font-mono);
-      font-size: 0.8125rem;
-    }
-
-    /* ==========================================================================
-       4. Section Structure & Headings
-       ========================================================================== */
-    .content-section {
-      padding: 4rem 0;
-      border-bottom: 1px solid var(--color-line);
-      scroll-margin-top: var(--header-height);
-    }
-
-    .content-section.no-border {
-      border-bottom: none;
-    }
-
-    @media (min-width: 640px) {
-      .content-section {
-        padding: 4.75rem 0;
-      }
-    }
-
-    .section-layout {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 2rem;
-    }
-
-    @media (min-width: 1024px) {
-      .section-layout {
-        grid-template-columns: 210px 1fr;
-        gap: 2.5rem;
-        align-items: start;
-      }
-    }
-
-    .section-header {
-      margin-bottom: 0.375rem;
-    }
-
-    @media (min-width: 1024px) {
-      .section-header {
-        position: sticky;
-        top: calc(var(--header-height) + 2rem);
-        margin-bottom: 0;
-      }
-    }
-
-    .section-eyebrow {
-      font-family: var(--font-mono);
-      font-size: 0.775rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--color-subtle);
-    }
-
-    .section-subnote {
-      display: none;
-      font-size: 0.8125rem;
-      color: var(--color-subtle);
-      margin-top: 0.5rem;
-      line-height: 1.5;
-    }
-
-    @media (min-width: 1024px) {
-      .section-subnote {
-        display: block;
-      }
-    }
-
-    /* ==========================================================================
-       5. Experience Timeline
-       ========================================================================== */
-    .timeline {
-      position: relative;
-      border-left: 1px solid var(--color-line);
-      margin-left: 0.375rem;
-      display: flex;
-      flex-direction: column;
-      gap: 3.25rem;
-    }
-
-    @media (min-width: 640px) {
-      .timeline {
-        margin-left: 0.75rem;
-        gap: 3rem;
-      }
-    }
-
-    .timeline-item {
-      position: relative;
-      padding-left: 1.5rem;
-    }
-
-    @media (min-width: 640px) {
-      .timeline-item {
-        padding-left: 2.25rem;
-      }
-    }
-
-    .timeline-dot {
-      position: absolute;
-      left: -5.5px;
-      top: 0.45rem;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background-color: var(--color-surface);
-      border: 2px solid #9CA3AF;
-      box-shadow: 0 0 0 4px var(--color-canvas);
-    }
-
-    .timeline-dot.is-current {
-      background-color: var(--color-accent);
-      border-color: var(--color-accent);
-    }
-
-    .role-header {
-      display: flex;
-      flex-direction: column;
-      gap: 0.375rem;
-      margin-bottom: 1rem;
-    }
-
-    @media (min-width: 640px) {
-      .role-header {
-        flex-direction: row;
-        align-items: baseline;
-        justify-content: space-between;
-        margin-bottom: 0.75rem;
-      }
-    }
-
-    .role-title {
-      font-size: 1.125rem;
+      font-size: 2.25rem;
       font-weight: 600;
-      color: var(--color-ink);
-      line-height: 1.35;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: #FFFFFF;
+      word-break: break-word;
     }
 
-    .role-company {
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: var(--color-highlight);
-      margin-top: 0.2rem;
-    }
-
-    @media (min-width: 640px) {
-      .role-company {
-        font-size: 0.875rem;
-      }
-    }
-
-    .role-company.is-neutral {
-      color: var(--color-muted);
-    }
-
-    .role-meta {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--color-subtle);
-      flex-shrink: 0;
-    }
-
-    .bullet-list {
-      list-style: disc;
-      margin-left: 1.125rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.875rem;
-      font-size: 0.9375rem;
-      line-height: 1.7;
-      color: var(--color-muted);
-    }
-
-    @media (min-width: 640px) {
-      .bullet-list {
-        gap: 0.625rem;
-        line-height: 1.65;
-      }
-    }
-
-    .bullet-list li::marker {
-      color: #D1D5DB;
-    }
-
-    .text-strong {
-      color: var(--color-ink);
-      font-weight: 500;
-    }
-
-    .inline-link {
-      color: var(--color-ink);
-      text-decoration: underline;
-      text-decoration-color: var(--color-line-hover);
-      text-underline-offset: 4px;
-      transition: color 0.2s ease, text-decoration-color 0.2s ease;
-    }
-
-    .inline-link:hover {
-      color: var(--color-highlight);
-      text-decoration-color: var(--color-highlight);
-    }
-
-    /* ==========================================================================
-       6. Cards & Grids (Projects, Skills, Education)
-       ========================================================================== */
-    .grid-2col {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
-    }
-
-    @media (min-width: 768px) {
-      .grid-2col {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .col-span-full {
-        grid-column: 1 / -1;
-      }
-    }
-
-    .card {
-      background-color: var(--color-surface);
-      border: 1px solid var(--color-line);
-      border-radius: var(--radius-lg);
-      padding: 1.5rem;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    @media (min-width: 640px) {
-      .card.card-featured {
-        padding: 1.75rem;
-      }
-    }
-
-    .card-interactive:hover {
-      border-color: var(--color-line-hover);
-      box-shadow: var(--shadow-xs);
-    }
-
-    .card-flex-between {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .project-header {
-      display: flex;
-      flex-direction: column;
-      gap: 0.375rem;
-      margin-bottom: 1.125rem;
-    }
-
-    @media (min-width: 640px) {
-      .project-header {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-        margin-bottom: 1rem;
-      }
-    }
-
-    .project-header-compact {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem 0.75rem;
-      margin-bottom: 0.875rem;
-    }
-
-    .card-title-lg {
-      font-size: 1.125rem;
-      font-weight: 600;
-      color: var(--color-ink);
-    }
-
-    .card-title-md {
-      font-size: 1.025rem;
-      font-weight: 600;
-      color: var(--color-ink);
-    }
-
-    @media (min-width: 640px) {
-      .card-title-md {
-        font-size: 1rem;
-      }
-    }
-
-    .card-subtitle-mono {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--color-subtle);
-    }
-
-    .external-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.25rem;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--color-highlight);
-      flex-shrink: 0;
-    }
-
-    .external-link:hover {
-      text-decoration: underline;
-    }
-
-    .card-description {
-      font-size: 0.9rem;
-      line-height: 1.7;
-      color: var(--color-muted);
-      margin-bottom: 1.5rem;
-    }
-
-    @media (min-width: 640px) {
-      .card-description {
-        font-size: 0.875rem;
-        line-height: 1.65;
-      }
-    }
-
-    .card-description-inline {
-      font-size: 0.9rem;
-      line-height: 1.7;
-      color: var(--color-muted);
-      margin-top: 0.625rem;
-    }
-
-    @media (min-width: 640px) {
-      .card-description-inline {
-        font-size: 0.875rem;
-        line-height: 1.65;
-        margin-top: 0.5rem;
-      }
-    }
-
-    .tag-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.55rem;
-      margin-top: 1.5rem;
-    }
-
-    @media (min-width: 640px) {
-      .tag-row {
-        gap: 0.5rem;
-        margin-top: 1.25rem;
-      }
-    }
-
-    .tag-row.no-top-margin {
-      margin-top: 0;
-    }
-
-    .tech-tag {
-      display: inline-block;
-      padding: 0.3rem 0.675rem;
-      border-radius: var(--radius-sm);
-      background-color: var(--color-canvas);
-      border: 1px solid var(--color-line);
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--color-muted);
-    }
-
-    .horizontal-card-body {
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
-    }
-
-    @media (min-width: 640px) {
-      .horizontal-card-body {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1.5rem;
-      }
-      .horizontal-card-copy {
-        max-width: 34rem;
-      }
-      .horizontal-card-tags {
-        flex-shrink: 0;
-      }
-    }
-
-    /* Skills Grid */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.375rem;
-    }
-
-    @media (min-width: 640px) {
-      .skills-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1.5rem;
-      }
-    }
-
-    .skill-group-title {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--color-subtle);
-      margin-bottom: 1rem;
-    }
-
-    .skill-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-    }
-
-    @media (min-width: 640px) {
-      .skill-pills {
-        gap: 0.5rem;
-      }
-    }
-
-    .skill-pill {
-      display: inline-block;
-      padding: 0.425rem 0.8rem;
-      border-radius: var(--radius-md);
-      background-color: var(--color-canvas);
-      border: 1px solid var(--color-line);
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: var(--color-ink);
-    }
-
-    @media (min-width: 640px) {
-      .skill-pill {
-        padding: 0.375rem 0.75rem;
-      }
-    }
-
-    /* Education Stack */
-    .edu-stack {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.375rem;
-    }
-
-    @media (min-width: 768px) {
-      .edu-stack {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1.5rem;
-      }
-    }
-
-    .edu-card-inner {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      height: 100%;
-      gap: 1rem;
-    }
-
-    .edu-institution {
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: var(--color-muted);
-      margin-top: 0.25rem;
-    }
-
-    @media (min-width: 640px) {
-      .edu-institution {
-        font-size: 0.875rem;
-        margin-top: 0.2rem;
-      }
-    }
-
-    .edu-note {
-      font-size: 0.9rem;
-      color: var(--color-subtle);
-      margin-top: 0.75rem;
-      line-height: 1.65;
-    }
-
-    @media (min-width: 640px) {
-      .edu-note {
-        font-size: 0.875rem;
-        margin-top: 0.625rem;
-        line-height: 1.6;
-      }
-    }
-
-    .edu-meta {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--color-subtle);
-      line-height: 1.6;
+    .pool-meta {
+      margin-top: 1rem;
       padding-top: 0.875rem;
-      border-top: 1px solid var(--color-line);
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
       display: flex;
-      flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
-      gap: 0.5rem;
+      font-size: 0.8125rem;
+      color: #D1FAE5;
     }
 
     /* ==========================================================================
-       7. Footer & Contact
+       5. Standard Cards & Section Headers
        ========================================================================== */
-    .site-footer {
-      background-color: var(--color-surface);
-      border-top: 1px solid var(--color-line);
-      margin-top: 1.5rem;
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-card);
     }
 
-    .footer-inner {
-      padding: 3.5rem 0 4rem;
-    }
-
-    .footer-top {
+    .card-header {
       display: flex;
-      flex-direction: column;
-      gap: 2rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
     }
 
-    @media (min-width: 768px) {
-      .footer-top {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-      }
-    }
-
-    .footer-heading {
-      font-size: 1.25rem;
+    .card-title {
+      font-size: 0.9375rem;
       font-weight: 600;
-      letter-spacing: -0.02em;
-      color: var(--color-ink);
+      color: var(--text-primary);
     }
 
-    .footer-subtext {
-      font-size: 0.9rem;
-      color: var(--color-muted);
-      margin-top: 0.5rem;
-      max-width: 28rem;
-      line-height: 1.65;
+    .card-badge {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      background-color: var(--bg-subtle);
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border);
     }
 
-    @media (min-width: 640px) {
-      .footer-subtext {
-        font-size: 0.875rem;
-        margin-top: 0.375rem;
-        line-height: 1.6;
-      }
+    /* ==========================================================================
+       6. Organizer Add Contribution Form
+       ========================================================================== */
+    .organizer-card {
+      border-color: var(--accent-border);
+      background-color: #FFFFFF;
     }
 
-    .footer-actions {
+    .form-stack {
       display: flex;
       flex-direction: column;
-      align-items: stretch;
       gap: 0.875rem;
     }
 
-    @media (min-width: 640px) {
-      .footer-actions {
-        flex-direction: row;
-        align-items: center;
-        gap: 0.75rem;
-      }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
     }
 
-    .copy-btn {
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .form-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .form-control {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.625rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      font-size: 0.9375rem;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent);
+      background-color: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
+    }
+
+    .btn-submit {
+      width: 100%;
+      min-height: 46px;
+      margin-top: 0.25rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--accent);
+      color: #FFFFFF;
+      font-size: 0.9375rem;
+      font-weight: 600;
       display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-submit:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-submit:active {
+      transform: scale(0.99);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* ==========================================================================
+       7. Member Totals List
+       ========================================================================== */
+    .member-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.625rem;
+    }
+
+    .member-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      padding: 0.75rem;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .member-row-top {
+      display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
+    }
+
+    .member-bar-track {
       width: 100%;
-      min-height: 46px;
-      padding: 0.7rem 1rem;
-      border-radius: var(--radius-md);
-      background-color: var(--color-canvas);
-      border: 1px solid var(--color-line);
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: var(--color-ink);
-      overflow-wrap: anywhere;
-      transition: border-color 0.2s ease, background-color 0.2s ease;
+      height: 5px;
+      border-radius: var(--radius-full);
+      background-color: #E2E8F0;
+      overflow: hidden;
     }
 
-    @media (min-width: 640px) {
-      .copy-btn {
-        width: auto;
-        min-height: auto;
-        justify-content: flex-start;
-        gap: 0.5rem;
-        padding: 0.625rem 1rem;
-      }
+    .member-bar-fill {
+      height: 100%;
+      border-radius: var(--radius-full);
+      background-color: var(--accent);
+      transition: width 0.35s ease;
     }
 
-    .copy-btn:hover {
-      border-color: #9CA3AF;
-    }
-
-    .copy-btn.is-mono {
-      font-family: var(--font-mono);
-      font-weight: 400;
-    }
-
-    .footer-bottom {
-      margin-top: 3rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--color-line);
+    .member-left {
       display: flex;
-      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      gap: 0.625rem;
-      font-size: 0.75rem;
-      color: var(--color-subtle);
+      gap: 0.75rem;
+      min-width: 0;
     }
 
-    @media (min-width: 640px) {
-      .footer-bottom {
-        flex-direction: row;
-        gap: 0.5rem;
-      }
+    .avatar-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      font-weight: 700;
+      font-size: 0.875rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      text-transform: uppercase;
+    }
+
+    .member-info {
+      min-width: 0;
+    }
+
+    .member-name {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .member-count {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .member-amount {
+      font-family: var(--font-mono);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      flex-shrink: 0;
     }
 
     /* ==========================================================================
-       8. Toast Notification & Progressive Scroll Reveal
+       8. Contribution History Log
        ========================================================================== */
-    .toast-wrapper {
-      position: fixed;
-      bottom: 1.25rem;
-      left: 1.25rem;
-      right: 1.25rem;
-      z-index: 50;
+    .history-list {
       display: flex;
-      justify-content: center;
-      pointer-events: none;
-      opacity: 0;
-      transform: translateY(8px);
-      transition: opacity 0.28s ease, transform 0.28s ease;
+      flex-direction: column;
     }
 
-    @media (min-width: 640px) {
-      .toast-wrapper {
-        left: auto;
-        right: 1.5rem;
-        bottom: 1.5rem;
-      }
+    .history-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.875rem 0;
+      border-bottom: 1px solid var(--border);
     }
 
-    .toast-wrapper.is-visible {
-      opacity: 1;
-      transform: translateY(0);
+    .history-row:first-child {
+      padding-top: 0.25rem;
     }
 
-    .toast-box {
+    .history-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0.25rem;
+    }
+
+    .history-main {
+      min-width: 0;
+    }
+
+    .history-member {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .history-date {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.125rem;
+    }
+
+    .history-right {
       display: flex;
       align-items: center;
       gap: 0.625rem;
-      padding: 0.7rem 1rem;
+      flex-shrink: 0;
+    }
+
+    .history-amount {
+      font-family: var(--font-mono);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .delete-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      transition: all 0.15s ease;
+    }
+
+    .delete-btn:hover {
+      color: var(--danger);
+      background-color: var(--danger-soft);
+      border-color: #FECACA;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+    }
+
+    /* ==========================================================================
+       9. Modals (PIN Unlock, Edit Trip Title, Delete Confirm) & Toast
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background-color: rgba(15, 23, 42, 0.5);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 360px;
+      background-color: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 1.375rem;
+      box-shadow: var(--shadow-modal);
+      border: 1px solid var(--border);
+    }
+
+    .modal-title {
+      font-size: 1.0625rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .modal-desc {
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+    }
+
+    .modal-error {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--danger);
+      margin-top: 0.4rem;
+    }
+
+    .modal-hint {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.45rem;
+    }
+
+    .rules-banner {
+      background-color: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-text);
       border-radius: var(--radius-md);
-      background-color: var(--color-accent);
+      padding: 0.875rem 1rem;
+      font-size: 0.8125rem;
+      line-height: 1.5;
+    }
+
+    .rules-banner strong {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.625rem;
+      margin-top: 1.125rem;
+    }
+
+    .btn-secondary {
+      min-height: 40px;
+      padding: 0.5rem 0.9rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .btn-primary-sm {
+      min-height: 40px;
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--accent);
       color: #FFFFFF;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .btn-danger-sm {
+      min-height: 40px;
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--danger);
+      color: #FFFFFF;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 60;
+      background-color: var(--text-primary);
+      color: #FFFFFF;
+      padding: 0.65rem 1.1rem;
+      border-radius: var(--radius-full);
       font-size: 0.8125rem;
       font-weight: 500;
-      box-shadow: var(--shadow-lg);
+      box-shadow: var(--shadow-modal);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      white-space: nowrap;
+      max-width: calc(100vw - 2rem);
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    @media (min-width: 640px) {
-      .toast-box {
-        padding: 0.65rem 1rem;
-        font-size: 0.75rem;
-      }
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
 
-    .icon-sm {
+    .icon {
       width: 16px;
       height: 16px;
       flex-shrink: 0;
-    }
-
-    .icon-xs {
-      width: 14px;
-      height: 14px;
-      flex-shrink: 0;
-    }
-
-    .icon-md {
-      width: 20px;
-      height: 20px;
-      flex-shrink: 0;
-    }
-
-    .icon-subtle {
-      color: var(--color-subtle);
-    }
-
-    .icon-emerald {
-      color: var(--color-emerald-light);
-    }
-
-    /* Safe progressive reveal: content stays visible if JS is disabled or slow */
-    .js-reveal-enabled .reveal {
-      opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .js-reveal-enabled .reveal.is-revealed {
-      opacity: 1;
-      transform: translateY(0);
     }
   </style>
 </head>
 <body>
 
-  <!-- Top Minimal Navigation -->
-  <header class="site-header">
-    <div class="container nav-bar">
-      <!-- Monogram -->
-      <a href="#" class="brand-monogram">
-        SK<span class="brand-dot">.</span>
-      </a>
+  <main class="app-shell">
 
-      <!-- Desktop Navigation -->
-      <nav class="desktop-nav" aria-label="Primary Navigation">
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
-        <a href="#education">Education</a>
-        <a href="#contact" class="nav-contact">Contact</a>
-      </nav>
+    <!-- Top Status & Organizer Lock Bar -->
+    <header class="top-bar">
+      <div id="sync-badge" class="sync-badge is-demo" title="Connection status">
+        <span class="sync-dot" aria-hidden="true"></span>
+        <span id="sync-text">Connecting...</span>
+      </div>
 
-      <!-- Mobile Hamburger Button -->
-      <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" class="mobile-menu-btn">
-        <svg id="menu-icon-open" class="icon-md" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 17h16" />
+      <button id="organizer-toggle-btn" type="button" class="organizer-btn" aria-label="Toggle Organizer Mode">
+        <svg id="lock-icon" class="icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
         </svg>
-        <svg id="menu-icon-close" class="icon-md hidden" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        <svg id="unlock-icon" class="icon hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 9.9-1"></path>
         </svg>
+        <span id="organizer-btn-label">Organizer Mode</span>
       </button>
+    </header>
+
+    <!-- 1. Total Pool Header Card -->
+    <section class="hero-card" aria-label="Grand Total Saved">
+      <div class="hero-title-row">
+        <h1 id="trip-title-display" class="trip-title">Family Tour 2026</h1>
+        <button id="edit-title-btn" type="button" class="edit-title-btn hidden" title="Edit Trip Title" aria-label="Edit Trip Title">
+          <svg class="icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+          </svg>
+        </button>
+      </div>
+
+      <p class="pool-label">Grand Total Saved</p>
+      <div id="grand-total-display" class="grand-total">₹0</div>
+
+      <div class="pool-meta">
+        <span id="total-members-meta">0 Members</span>
+        <span id="total-deposits-meta">0 Deposits</span>
+      </div>
+    </section>
+
+    <!-- Helpful Firestore Rules Notice (Only shown if Firestore blocks read/write) -->
+    <div id="rules-banner" class="rules-banner hidden" role="alert">
+      <strong>Firestore Database Rules Needed</strong>
+      In Firebase Console → <b>Firestore Database → Rules</b>, publish <code>allow read, write: if true;</code> for <code>contributions</code> and <code>settings</code> so all family phones can sync live.
     </div>
 
-    <!-- Mobile Drawer -->
-    <nav id="mobile-menu" class="mobile-drawer" aria-label="Mobile Navigation">
-      <a href="#experience" class="mobile-link">Experience</a>
-      <a href="#projects" class="mobile-link">Projects</a>
-      <a href="#skills" class="mobile-link">Skills</a>
-      <a href="#education" class="mobile-link">Education</a>
-      <a href="#contact" class="mobile-link nav-contact">Contact</a>
-    </nav>
-  </header>
+    <!-- 3. Add Contribution Form (Visible Only When Organizer Mode Is Unlocked) -->
+    <section id="organizer-panel" class="card organizer-card hidden" aria-label="Add Contribution">
+      <div class="card-header">
+        <h2 class="card-title">Add Contribution</h2>
+        <span class="card-badge">Organizer</span>
+      </div>
 
-  <main class="container">
+      <form id="contribution-form" class="form-stack" novalidate>
+        <!-- Field 1: Member Name Dropdown + New Member Option -->
+        <div class="form-group">
+          <label for="member-select" class="form-label">Member Name</label>
+          <select id="member-select" class="form-control" required>
+            <option value="__NEW__">+ Add New Member</option>
+          </select>
+        </div>
 
-    <!-- 1. Hero / Profile Section -->
-    <section class="hero-section">
-      <div class="hero-grid reveal">
-        <div>
-          <div class="status-badge">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span>Software Developer </span>
+        <div id="new-member-group" class="form-group">
+          <label for="new-member-input" class="form-label">New Member Name</label>
+          <input id="new-member-input" type="text" class="form-control" placeholder="e.g., Rahul, Priya, Appa..." autocomplete="off" />
+        </div>
+
+        <!-- Field 2 & 3: Amount (INR) & Date -->
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="amount-input" class="form-label">Amount (₹)</label>
+            <input id="amount-input" type="number" inputmode="decimal" min="1" step="any" class="form-control" placeholder="5000" required />
           </div>
 
-          <h1 class="hero-title">Sreenath K</h1>
-
-          <p class="hero-summary">
-            Software Developer working on ERP systems with ASP.NET Core and SQL Server. Experienced in HR and payroll, material management, and accounting modules, including REST APIs, stored procedures, and performance fixes.
-          </p>
-
-          <div class="hero-actions">
-            <a href="#projects" class="btn-primary">
-              <span>View Projects</span>
-              <svg class="icon-sm" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-              </svg>
-            </a>
-
-            <!-- Interactive Copy Email Pill -->
-            <div class="email-pill">
-              <a href="mailto:sreenathkelthattil@gmail.com" class="email-pill-link">
-                sreenathkelthattil@gmail.com
-              </a>
-              <button type="button" onclick="copyText('sreenathkelthattil@gmail.com', 'Email address')" title="Copy email address" aria-label="Copy email address" class="email-pill-copy">
-                <svg class="icon-sm" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
-                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                </svg>
-              </button>
-            </div>
-
-            <!-- Phone & Location Meta -->
-            <div class="hero-meta-group">
-              <button type="button" onclick="copyText('+91 9048447040', 'Phone number')" class="meta-item" title="Click to copy phone number">
-                <svg class="icon-sm icon-subtle" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                </svg>
-                <span class="mono-text">+91 9048447040</span>
-              </button>
-
-              <span class="meta-divider" aria-hidden="true">|</span>
-
-              <span class="meta-item">
-                <svg class="icon-sm icon-subtle" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                </svg>
-                <span>Kannur, India</span>
-              </span>
-            </div>
+          <div class="form-group">
+            <label for="date-input" class="form-label">Date</label>
+            <input id="date-input" type="date" class="form-control" required />
           </div>
         </div>
 
-        <!-- Technical Overview Card (Balances Laptop & Desktop Viewports) -->
-        <aside class="hero-aside-card" aria-label="Technical Overview">
-          <div class="aside-header">
-            <span class="aside-label">Core Focus</span>
-            <span class="mono-text icon-subtle">ERP · .NET</span>
-          </div>
-          <div class="aside-list">
-            <div class="aside-row">
-              <span class="aside-key">Current Role</span>
-              <span class="aside-val">Software Developer · A &amp; D Info Solutions LLP</span>
-            </div>
-            <div class="aside-row">
-              <span class="aside-key">Primary Stack</span>
-              <span class="aside-val">ASP.NET Core, C#, SQL Server, T-SQL</span>
-            </div>
-            <div class="aside-row">
-              <span class="aside-key">Domain Modules</span>
-              <span class="aside-val">HR &amp; Payroll, Material Management, Accounting</span>
-            </div>
-            <div class="aside-row">
-              <span class="aside-key">Additional Platforms</span>
-              <span class="aside-val">Odoo ERP, Flutter &amp; Firebase</span>
-            </div>
-          </div>
-        </aside>
+        <button id="submit-btn" type="submit" class="btn-submit">
+          <svg class="icon" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+          <span>Record Deposit</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- 2. Member Totals List -->
+    <section class="card" aria-label="Member Totals">
+      <div class="card-header">
+        <h2 class="card-title">Member Contributions</h2>
+        <span class="card-badge">Highest First</span>
+      </div>
+      <div id="member-totals-list" class="member-list">
+        <div class="empty-state">Loading member contributions...</div>
       </div>
     </section>
 
-    <!-- 2. 01 / Experience Section -->
-    <section id="experience" class="content-section">
-      <div class="section-layout reveal">
-        <div class="section-header">
-          <h2 class="section-eyebrow">01 / Experience</h2>
-          <p class="section-subnote">Enterprise ERP engineering and web commerce delivery.</p>
-        </div>
-
-        <div class="timeline">
-
-          <!-- Role 1 -->
-          <div class="timeline-item">
-            <span class="timeline-dot is-current" aria-hidden="true"></span>
-            <div class="role-header">
-              <div>
-                <h3 class="role-title">Software Developer</h3>
-                <p class="role-company">A &amp; D Info Solutions LLP</p>
-              </div>
-              <div class="role-meta">04/2026 – Present · Kannur, India</div>
-            </div>
-            <ul class="bullet-list">
-              <li>
-                Developed and maintained core modules for enterprise ERP systems, including HR &amp; Payroll processing, Material Delivery/Order management, and Financial Accounting.
-              </li>
-              <li>
-                Engineered the core HR and Payroll module using <span class="text-strong">ASP.NET Core</span> and <span class="text-strong">SQL Server</span>, automating complex monthly salary calculations, attendance penalties, statutory deductions, and bulk billing operations.
-              </li>
-              <li>
-                Developed and maintained the end-to-end Material Management module, handling vendor procurement, stock verification, and delivery order tracking with robust data validation.
-              </li>
-              <li>
-                Wrote and tuned <span class="text-strong">T-SQL stored procedures</span>, functions, and batch updates, and validated system updates prior to production releases.
-              </li>
-            </ul>
-          </div>
-
-          <!-- Role 2 -->
-          <div class="timeline-item">
-            <span class="timeline-dot" aria-hidden="true"></span>
-            <div class="role-header">
-              <div>
-                <h3 class="role-title">Freelance Developer</h3>
-                <p class="role-company is-neutral">Independent</p>
-              </div>
-              <div class="role-meta">2025 – 2026</div>
-            </div>
-            <ul class="bullet-list">
-              <li>
-                Built and launched an online store (<a href="https://nivrah.odoo.com" target="_blank" rel="noopener noreferrer" class="inline-link">nivrah.odoo.com</a>) using <span class="text-strong">Odoo</span> to display products and process customer orders.
-              </li>
-            </ul>
-          </div>
-
-          <!-- Role 3 -->
-          <div class="timeline-item">
-            <span class="timeline-dot" aria-hidden="true"></span>
-            <div class="role-header">
-              <div>
-                <h3 class="role-title">Odoo Developer Trainee</h3>
-              </div>
-              <div class="role-meta">2024</div>
-            </div>
-            <ul class="bullet-list">
-              <li>
-                Completed hands-on training in Odoo ERP development and customization.
-              </li>
-            </ul>
-          </div>
-
-        </div>
+    <!-- 4. Contribution History Log -->
+    <section class="card" aria-label="Contribution History">
+      <div class="card-header">
+        <h2 class="card-title">Contribution History</h2>
+        <span id="history-count-badge" class="card-badge">0</span>
       </div>
-    </section>
-
-    <!-- 3. 02 / Selected Projects Section -->
-    <section id="projects" class="content-section">
-      <div class="section-layout reveal">
-        <div class="section-header">
-          <h2 class="section-eyebrow">02 / Selected Projects</h2>
-          <p class="section-subnote">Production ERP modules, storefronts, and mobile apps.</p>
-        </div>
-
-        <div class="grid-2col">
-
-          <!-- Featured Project 1: Enterprise ERP Software -->
-          <article class="card card-featured card-interactive col-span-full">
-            <div class="project-header">
-              <h3 class="card-title-lg">Enterprise ERP Software</h3>
-              <span class="card-subtitle-mono">Core System · Backend &amp; Database</span>
-            </div>
-
-            <ul class="bullet-list">
-              <li>
-                <span class="text-strong">Accounting Module:</span> Built APIs and SQL queries to handle accounting entries, invoice tracking, and payment records.
-              </li>
-              <li>
-                <span class="text-strong">Inventory &amp; Purchase Module:</span> Developed backend services to track material requests, vendor purchases, stock levels, and warranty serial numbers.
-              </li>
-              <li>
-                <span class="text-strong">HR &amp; Payroll:</span> Built REST APIs and SQL stored procedures to manage employee records, attendance, leave balances, and salary calculations.
-              </li>
-              <li>
-                <span class="text-strong">Optimization:</span> Investigated and resolved data mismatches, API errors, and slow SQL stored procedures to maintain smooth daily ERP operations.
-              </li>
-            </ul>
-
-            <div class="tag-row">
-              <span class="tech-tag">.NET</span>
-              <span class="tech-tag">ASP.NET Core</span>
-              <span class="tech-tag">SQL Server</span>
-              <span class="tech-tag">REST APIs</span>
-              <span class="tech-tag">T-SQL</span>
-            </div>
-          </article>
-
-          <!-- Project 2: Odoo E-Commerce Website -->
-          <article class="card card-interactive card-flex-between">
-            <div>
-              <div class="project-header-compact">
-                <h3 class="card-title-md">Odoo E-Commerce Website</h3>
-                <a href="https://nivrah.odoo.com" target="_blank" rel="noopener noreferrer" class="external-link">
-                  <span>nivrah.odoo.com</span>
-                  <svg class="icon-xs" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
-                  </svg>
-                </a>
-              </div>
-              <p class="card-description">
-                Built and launched a live online storefront (<a href="https://nivrah.odoo.com" target="_blank" rel="noopener noreferrer" class="inline-link text-strong">nivrah.odoo.com</a>) using Odoo to showcase product catalogs and process customer orders end-to-end.
-              </p>
-            </div>
-            <div class="tag-row no-top-margin">
-              <span class="tech-tag">Odoo</span>
-              <span class="tech-tag">E-Commerce</span>
-            </div>
-          </article>
-
-          <!-- Project 3: E-Commerce Website (.NET) -->
-          <article class="card card-interactive card-flex-between">
-            <div>
-              <div class="project-header-compact">
-                <h3 class="card-title-md">E-Commerce Website</h3>
-              </div>
-              <p class="card-description">
-                Developed a full-stack e-commerce web application built with .NET and relational SQL database architecture for product and order management.
-              </p>
-            </div>
-            <div class="tag-row no-top-margin">
-              <span class="tech-tag">.NET</span>
-              <span class="tech-tag">SQL</span>
-              <span class="tech-tag">Web Application</span>
-            </div>
-          </article>
-
-          <!-- Project 4: Mobile Chat Application -->
-          <article class="card card-interactive col-span-full">
-            <div class="horizontal-card-body">
-              <div class="horizontal-card-copy">
-                <h3 class="card-title-md">Mobile Chat Application</h3>
-                <p class="card-description-inline">
-                  Cross-platform mobile messaging application built with Flutter, integrating Firebase Authentication for user sign-in and real-time cloud messaging.
-                </p>
-              </div>
-              <div class="tag-row no-top-margin horizontal-card-tags">
-                <span class="tech-tag">Flutter</span>
-                <span class="tech-tag">Firebase</span>
-                <span class="tech-tag">Auth &amp; Messaging</span>
-              </div>
-            </div>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. 03 / Technical Skills Section -->
-    <section id="skills" class="content-section">
-      <div class="section-layout reveal">
-        <div class="section-header">
-          <h2 class="section-eyebrow">03 / Technical Skills</h2>
-          <p class="section-subnote">Languages, .NET frameworks, and relational databases.</p>
-        </div>
-
-        <div class="skills-grid">
-
-          <!-- Languages -->
-          <div class="card">
-            <h3 class="skill-group-title">Languages</h3>
-            <div class="skill-pills">
-              <span class="skill-pill">C#</span>
-              <span class="skill-pill">C++</span>
-              <span class="skill-pill">SQL</span>
-              <span class="skill-pill">JavaScript</span>
-              <span class="skill-pill">HTML</span>
-              <span class="skill-pill">CSS</span>
-            </div>
-          </div>
-
-          <!-- .NET Development -->
-          <div class="card">
-            <h3 class="skill-group-title">.NET Development</h3>
-            <div class="skill-pills">
-              <span class="skill-pill">ASP.NET Core</span>
-              <span class="skill-pill">ASP.NET</span>
-              <span class="skill-pill">MVC</span>
-              <span class="skill-pill">MVVM</span>
-              <span class="skill-pill">Entity Framework</span>
-              <span class="skill-pill">Web Applications</span>
-              <span class="skill-pill">Windows Applications</span>
-            </div>
-          </div>
-
-          <!-- Database Technologies -->
-          <div class="card">
-            <h3 class="skill-group-title">Database Technologies</h3>
-            <div class="skill-pills">
-              <span class="skill-pill">MSSQL</span>
-              <span class="skill-pill">MySQL</span>
-              <span class="skill-pill">Stored Procedures</span>
-              <span class="skill-pill">SQL Queries</span>
-            </div>
-          </div>
-
-          <!-- Platforms & Other -->
-          <div class="card">
-            <h3 class="skill-group-title">Platforms &amp; Other</h3>
-            <div class="skill-pills">
-              <span class="skill-pill">Odoo</span>
-              <span class="skill-pill">Firebase</span>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. 04 / Education Section -->
-    <section id="education" class="content-section no-border">
-      <div class="section-layout reveal">
-        <div class="section-header">
-          <h2 class="section-eyebrow">04 / Education</h2>
-          <p class="section-subnote">Academic degree and government-certified training.</p>
-        </div>
-
-        <div class="edu-stack">
-          <!-- Education 1 -->
-          <div class="card">
-            <div class="edu-card-inner">
-              <div>
-                <h3 class="card-title-md">Software Developer (Skill Level-5)</h3>
-                <p class="edu-institution">DDU-GKY (KKM Soft Pvt Ltd)</p>
-                <p class="edu-note">
-                  Completed a project-based software development course (Skill Level-5) conducted by the Central Government.
-                </p>
-              </div>
-              <div class="edu-meta">
-                <span>02/2023 – 09/2023</span>
-                <span>Trivandrum, India</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Education 2 -->
-          <div class="card">
-            <div class="edu-card-inner">
-              <div>
-                <h3 class="card-title-md">BSc Botany</h3>
-                <p class="edu-institution">University of Calicut</p>
-              </div>
-              <div class="edu-meta">
-                <span>2018 – 2022</span>
-                <span>Calicut, India</span>
-              </div>
-            </div>
-          </div>
-        </div>
+      <div id="history-list" class="history-list">
+        <div class="empty-state">No deposits recorded yet.</div>
       </div>
     </section>
 
   </main>
 
-  <!-- 6. Footer & Contact -->
-  <footer id="contact" class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-top">
-        <div>
-          <h2 class="footer-heading">Get in touch</h2>
-          <p class="footer-subtext">
-            Available for software development discussions around ASP.NET Core, SQL Server, and ERP systems.
-          </p>
+  <!-- Modal 1: Organizer PIN Unlock -->
+  <div id="pin-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pin-modal-title">
+    <div class="modal-box">
+      <h3 id="pin-modal-title" class="modal-title">Unlock Organizer Mode</h3>
+      <p class="modal-desc">Enter the family organizer PIN to add or remove contributions.</p>
+      <form id="pin-form">
+        <input id="pin-input" type="password" inputmode="numeric" maxlength="12" class="form-control" placeholder="Enter PIN" autocomplete="off" required />
+        
+        <p id="pin-error" class="modal-error hidden">Incorrect PIN. Please try again.</p>
+        <div class="modal-actions">
+          <button id="pin-cancel-btn" type="button" class="btn-secondary">Cancel</button>
+          <button type="submit" class="btn-primary-sm">Unlock</button>
         </div>
-
-        <div class="footer-actions">
-          <button type="button" onclick="copyText('sreenathkelthattil@gmail.com', 'Email address')" class="copy-btn">
-            <span>sreenathkelthattil@gmail.com</span>
-            <svg class="icon-sm icon-subtle" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
-              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-            </svg>
-          </button>
-
-          <button type="button" onclick="copyText('+91 9048447040', 'Phone number')" class="copy-btn is-mono">
-            <span>+91 9048447040</span>
-            <svg class="icon-sm icon-subtle" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
-              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <p>© 2026 Sreenath K. All rights reserved.</p>
-        <p class="mono-text">Calicut · India</p>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Toast Notification -->
-  <div id="toast" role="status" aria-live="polite" class="toast-wrapper">
-    <div class="toast-box">
-      <svg class="icon-sm icon-emerald" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-      </svg>
-      <span id="toast-message">Copied to clipboard</span>
+      </form>
     </div>
   </div>
 
-  <script>
-    // 1. Mobile Hamburger Menu Toggle
-    const menuBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    const iconOpen = document.getElementById('menu-icon-open');
-    const iconClose = document.getElementById('menu-icon-close');
+  <!-- Modal 2: Edit Trip Title -->
+  <div id="title-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="title-modal-heading">
+    <div class="modal-box">
+      <h3 id="title-modal-heading" class="modal-title">Edit Trip Title</h3>
+      <p class="modal-desc">Updates live for everyone viewing this shared link.</p>
+      <form id="title-form">
+        <input id="title-input" type="text" maxlength="50" class="form-control" placeholder="e.g., Munnar Family Trip 2026" required />
+        <div class="modal-actions">
+          <button id="title-cancel-btn" type="button" class="btn-secondary">Cancel</button>
+          <button type="submit" class="btn-primary-sm">Save Title</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
-    function setMobileMenuState(isOpen) {
-      mobileMenu.classList.toggle('is-open', isOpen);
-      iconOpen.classList.toggle('hidden', isOpen);
-      iconClose.classList.toggle('hidden', !isOpen);
-      menuBtn.setAttribute('aria-expanded', String(isOpen));
+  <!-- Modal 3: Confirm Delete Entry -->
+  <div id="delete-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="delete-modal-heading">
+    <div class="modal-box">
+      <h3 id="delete-modal-heading" class="modal-title">Delete Contribution?</h3>
+      <p id="delete-modal-desc" class="modal-desc">Remove this deposit entry? This updates the grand total immediately.</p>
+      <div class="modal-actions">
+        <button id="delete-cancel-btn" type="button" class="btn-secondary">Cancel</button>
+        <button id="delete-confirm-btn" type="button" class="btn-danger-sm">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- ==========================================================================
+       FIREBASE FIRESTORE v10.14.1 REAL-TIME SYNC & APPLICATION LOGIC
+       ========================================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      addDoc,
+      deleteDoc,
+      setDoc,
+      onSnapshot,
+      query,
+      orderBy,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    /* ========================================================================
+       CONFIGURATION — LIVE FIREBASE CREDENTIALS & ORGANIZER PIN
+       ======================================================================== */
+    const DEFAULT_TRIP_TITLE = "Family Tour 2026";
+    const ORGANIZER_PIN = "2026"; // Change this to your secret family organizer PIN
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCNvG9z5RwKBMCBLF0JEsLyXUEJj9HUT5w",
+      authDomain: "family-tour-tracker.firebaseapp.com",
+      projectId: "family-tour-tracker",
+      storageBucket: "family-tour-tracker.firebasestorage.app",
+      messagingSenderId: "324555928110",
+      appId: "1:324555928110:web:07b65adfa613d8d9c165bf",
+      measurementId: "G-JB1SWZJ60L"
+    };
+    /* ======================================================================== */
+
+    // Detect whether user has pasted real Firebase credentials or is using placeholder keys
+    const isDemoMode =
+      !firebaseConfig.apiKey ||
+      firebaseConfig.apiKey.includes("YOUR_") ||
+      !firebaseConfig.projectId ||
+      firebaseConfig.projectId.includes("YOUR_");
+
+    // Application State
+    let contributions = [];
+    let tripTitle = DEFAULT_TRIP_TITLE;
+    let isOrganizerUnlocked = sessionStorage.getItem("tour_organizer_unlocked") === "true";
+    let pendingDeleteId = null;
+    let db = null;
+
+    // DOM Elements
+    const syncBadge = document.getElementById("sync-badge");
+    const syncText = document.getElementById("sync-text");
+    const rulesBanner = document.getElementById("rules-banner");
+    const organizerToggleBtn = document.getElementById("organizer-toggle-btn");
+    const organizerBtnLabel = document.getElementById("organizer-btn-label");
+    const lockIcon = document.getElementById("lock-icon");
+    const unlockIcon = document.getElementById("unlock-icon");
+    const organizerPanel = document.getElementById("organizer-panel");
+    const editTitleBtn = document.getElementById("edit-title-btn");
+
+    const tripTitleDisplay = document.getElementById("trip-title-display");
+    const grandTotalDisplay = document.getElementById("grand-total-display");
+    const totalMembersMeta = document.getElementById("total-members-meta");
+    const totalDepositsMeta = document.getElementById("total-deposits-meta");
+
+    const contributionForm = document.getElementById("contribution-form");
+    const memberSelect = document.getElementById("member-select");
+    const newMemberGroup = document.getElementById("new-member-group");
+    const newMemberInput = document.getElementById("new-member-input");
+    const amountInput = document.getElementById("amount-input");
+    const dateInput = document.getElementById("date-input");
+    const submitBtn = document.getElementById("submit-btn");
+
+    const memberTotalsList = document.getElementById("member-totals-list");
+    const historyList = document.getElementById("history-list");
+    const historyCountBadge = document.getElementById("history-count-badge");
+
+    // Modals
+    const pinModal = document.getElementById("pin-modal");
+    const pinForm = document.getElementById("pin-form");
+    const pinInput = document.getElementById("pin-input");
+    const pinError = document.getElementById("pin-error");
+    const pinCancelBtn = document.getElementById("pin-cancel-btn");
+
+    const titleModal = document.getElementById("title-modal");
+    const titleForm = document.getElementById("title-form");
+    const titleInput = document.getElementById("title-input");
+    const titleCancelBtn = document.getElementById("title-cancel-btn");
+
+    const deleteModal = document.getElementById("delete-modal");
+    const deleteModalDesc = document.getElementById("delete-modal-desc");
+    const deleteCancelBtn = document.getElementById("delete-cancel-btn");
+    const deleteConfirmBtn = document.getElementById("delete-confirm-btn");
+
+    const toastEl = document.getElementById("toast");
+    let toastTimer = null;
+
+    // Helpers
+    function formatINR(amount) {
+      const num = Number(amount) || 0;
+      return new Intl.NumberFormat("en-IN", {
+        style: "currency",
+        currency: "INR",
+        maximumFractionDigits: num % 1 === 0 ? 0 : 2
+      }).format(num);
     }
 
-    menuBtn.addEventListener('click', () => {
-      const currentlyOpen = mobileMenu.classList.contains('is-open');
-      setMobileMenuState(!currentlyOpen);
-    });
-
-    document.querySelectorAll('.mobile-link').forEach((link) => {
-      link.addEventListener('click', () => setMobileMenuState(false));
-    });
-
-    // 2. Copy to Clipboard with Reliable Fallback & Toast Feedback
-    let toastTimeout;
-
-    function fallbackCopy(text, label) {
-      const tempInput = document.createElement('textarea');
-      tempInput.value = text;
-      tempInput.setAttribute('readonly', '');
-      tempInput.style.position = 'fixed';
-      tempInput.style.top = '-9999px';
-      tempInput.style.opacity = '0';
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      try {
-        document.execCommand('copy');
-        showToast(label + ' copied to clipboard');
-      } catch (err) {
-        showToast('Could not copy ' + label.toLowerCase());
-      }
-      document.body.removeChild(tempInput);
+    function formatDisplayDate(isoDate) {
+      if (!isoDate) return "";
+      const parts = isoDate.split("-");
+      if (parts.length !== 3) return isoDate;
+      const dateObj = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      return dateObj.toLocaleDateString("en-GB", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+      });
     }
 
-    function copyText(text, label) {
-      fallbackCopy(text, label);
+    function getTodayLocalISO() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function getInitials(name) {
+      const words = String(name || "").trim().split(/\s+/);
+      if (words.length === 0 || !words[0]) return "?";
+      if (words.length === 1) return words[0].slice(0, 2);
+      return (words[0][0] + words[1][0]);
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
     }
 
     function showToast(message) {
-      const toast = document.getElementById('toast');
-      const toastMsg = document.getElementById('toast-message');
-      toastMsg.textContent = message;
-
-      toast.classList.add('is-visible');
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        toast.classList.remove('is-visible');
-      }, 2400);
+      toastEl.textContent = message;
+      toastEl.classList.add("is-visible");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove("is-visible");
+      }, 2600);
     }
 
-    // 3. Progressive Scroll-Reveal Animations
-    if ('IntersectionObserver' in window) {
-      document.documentElement.classList.add('js-reveal-enabled');
+    // Set default date to today
+    dateInput.value = getTodayLocalISO();
 
-      const revealElements = document.querySelectorAll('.reveal');
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-revealed');
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.06, rootMargin: '0px 0px -20px 0px' }
-      );
-
-      revealElements.forEach((el) => observer.observe(el));
-
-      setTimeout(() => {
-        revealElements.forEach((el) => el.classList.add('is-revealed'));
-      }, 1200);
+    // Update UI for Organizer Mode
+    function syncOrganizerUI() {
+      if (isOrganizerUnlocked) {
+        organizerToggleBtn.classList.add("is-unlocked");
+        organizerBtnLabel.textContent = "Lock Organizer";
+        lockIcon.classList.add("hidden");
+        unlockIcon.classList.remove("hidden");
+        organizerPanel.classList.remove("hidden");
+        editTitleBtn.classList.remove("hidden");
+      } else {
+        organizerToggleBtn.classList.remove("is-unlocked");
+        organizerBtnLabel.textContent = "Organizer Mode";
+        lockIcon.classList.remove("hidden");
+        unlockIcon.classList.add("hidden");
+        organizerPanel.classList.add("hidden");
+        editTitleBtn.classList.add("hidden");
+      }
+      renderHistory();
     }
 
-    // 4. Active Desktop Navigation Highlight on Scroll
-    const navLinks = document.querySelectorAll('.desktop-nav a[href^="#"]');
-    const sections = Array.from(navLinks)
-      .map((link) => document.querySelector(link.getAttribute('href')))
-      .filter(Boolean);
+    // Render Entire Dashboard
+    function renderAll() {
+      tripTitleDisplay.textContent = tripTitle || DEFAULT_TRIP_TITLE;
 
-    function updateActiveNav() {
-      const scrollPos = window.scrollY + 140;
-      let currentId = '';
+      // Aggregate totals per member
+      const memberMap = new Map();
+      let grandTotal = 0;
 
-      sections.forEach((section) => {
-        if (section.offsetTop <= scrollPos) {
-          currentId = section.id;
+      contributions.forEach((entry) => {
+        const amt = Number(entry.amount) || 0;
+        grandTotal += amt;
+        const cleanName = (entry.memberName || "Unknown").trim();
+        const key = cleanName.toLowerCase();
+
+        if (!memberMap.has(key)) {
+          memberMap.set(key, { name: cleanName, total: 0, count: 0 });
         }
+        const record = memberMap.get(key);
+        record.total += amt;
+        record.count += 1;
       });
 
-      navLinks.forEach((link) => {
-        const isMatch = link.getAttribute('href') === '#' + currentId;
-        link.classList.toggle('is-active', isMatch);
+      // Sort members highest to lowest
+      const sortedMembers = Array.from(memberMap.values()).sort((a, b) => b.total - a.total);
+
+      // Update Hero Card
+      grandTotalDisplay.textContent = formatINR(grandTotal);
+      totalMembersMeta.textContent = `${sortedMembers.length} ${sortedMembers.length === 1 ? "Member" : "Members"}`;
+      totalDepositsMeta.textContent = `${contributions.length} ${contributions.length === 1 ? "Deposit" : "Deposits"}`;
+      historyCountBadge.textContent = String(contributions.length);
+
+      // Update Member Dropdown in Add Form
+      const previousChoice = memberSelect.value;
+      memberSelect.innerHTML = "";
+      sortedMembers.forEach((m) => {
+        const opt = document.createElement("option");
+        opt.value = m.name;
+        opt.textContent = m.name;
+        memberSelect.appendChild(opt);
+      });
+      const addNewOpt = document.createElement("option");
+      addNewOpt.value = "__NEW__";
+      addNewOpt.textContent = "+ Add New Member";
+      memberSelect.appendChild(addNewOpt);
+
+      if (previousChoice && Array.from(memberSelect.options).some((o) => o.value === previousChoice)) {
+        memberSelect.value = previousChoice;
+      } else if (sortedMembers.length > 0) {
+        memberSelect.value = sortedMembers[0].name;
+      } else {
+        memberSelect.value = "__NEW__";
+      }
+      toggleNewMemberField();
+
+      // Render Member Totals List
+      if (sortedMembers.length === 0) {
+        memberTotalsList.innerHTML = `<div class="empty-state">No contributions yet. Unlock Organizer Mode to add the first deposit.</div>`;
+      } else {
+        memberTotalsList.innerHTML = sortedMembers
+          .map((m) => {
+            const sharePct = grandTotal > 0 ? Math.min(100, Math.round((m.total / grandTotal) * 100)) : 0;
+            return `
+            <div class="member-row">
+              <div class="member-row-top">
+                <div class="member-left">
+                  <div class="avatar-circle" aria-hidden="true">${escapeHTML(getInitials(m.name))}</div>
+                  <div class="member-info">
+                    <div class="member-name">${escapeHTML(m.name)}</div>
+                    <div class="member-count">${m.count} ${m.count === 1 ? "deposit" : "deposits"} · ${sharePct}% of pool</div>
+                  </div>
+                </div>
+                <div class="member-amount">${formatINR(m.total)}</div>
+              </div>
+              <div class="member-bar-track" aria-hidden="true">
+                <div class="member-bar-fill" style="width: ${sharePct}%"></div>
+              </div>
+            </div>
+          `;
+          })
+          .join("");
+      }
+
+      // Render Contribution History
+      renderHistory();
+    }
+
+    function renderHistory() {
+      // Sort reverse-chronological by date string, then createdAtMs
+      const sortedHistory = [...contributions].sort((a, b) => {
+        if (b.date !== a.date) return b.date.localeCompare(a.date);
+        return (b.createdAtMs || 0) - (a.createdAtMs || 0);
+      });
+
+      if (sortedHistory.length === 0) {
+        historyList.innerHTML = `<div class="empty-state">No deposits recorded yet.</div>`;
+        return;
+      }
+
+      historyList.innerHTML = sortedHistory
+        .map(
+          (item) => `
+          <div class="history-row">
+            <div class="history-main">
+              <div class="history-member">${escapeHTML(item.memberName)}</div>
+              <div class="history-date">${escapeHTML(formatDisplayDate(item.date))}</div>
+            </div>
+            <div class="history-right">
+              <span class="history-amount">+${formatINR(item.amount)}</span>
+              ${
+                isOrganizerUnlocked
+                  ? `<button type="button" class="delete-btn" data-id="${escapeHTML(item.id)}" data-member="${escapeHTML(item.memberName)}" data-amount="${escapeHTML(formatINR(item.amount))}" title="Delete entry" aria-label="Delete entry">
+                      <svg class="icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                      </svg>
+                    </button>`
+                  : ""
+              }
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function toggleNewMemberField() {
+      if (memberSelect.value === "__NEW__") {
+        newMemberGroup.classList.remove("hidden");
+        newMemberInput.required = true;
+      } else {
+        newMemberGroup.classList.add("hidden");
+        newMemberInput.required = false;
+      }
+    }
+
+    memberSelect.addEventListener("change", toggleNewMemberField);
+
+    /* ========================================================================
+       DATA LAYER: LIVE FIREBASE FIRESTORE OR AUTOMATIC LOCAL DEMO MODE
+       ======================================================================== */
+    const DEMO_STORAGE_KEY = "family_tour_demo_contributions_v1";
+    const DEMO_TITLE_KEY = "family_tour_demo_title_v1";
+
+    function loadDemoData() {
+      const savedTitle = localStorage.getItem(DEMO_TITLE_KEY);
+      if (savedTitle) tripTitle = savedTitle;
+
+      const raw = localStorage.getItem(DEMO_STORAGE_KEY);
+      if (raw) {
+        try {
+          contributions = JSON.parse(raw);
+        } catch {
+          contributions = [];
+        }
+      } else {
+        // Seed initial sample entries so family members immediately see how it works
+        const today = getTodayLocalISO();
+        contributions = [
+          { id: "demo-1", memberName: "Arun", amount: 15000, date: today, createdAtMs: Date.now() - 2000 },
+          { id: "demo-2", memberName: "Meera", amount: 12000, date: today, createdAtMs: Date.now() - 1000 },
+          { id: "demo-3", memberName: "Rahul", amount: 8000, date: today, createdAtMs: Date.now() }
+        ];
+        localStorage.setItem(DEMO_STORAGE_KEY, JSON.stringify(contributions));
+      }
+      renderAll();
+    }
+
+    async function saveContribution(entry) {
+      if (isDemoMode) {
+        contributions.push({
+          id: "demo-" + Date.now(),
+          ...entry,
+          createdAtMs: Date.now()
+        });
+        localStorage.setItem(DEMO_STORAGE_KEY, JSON.stringify(contributions));
+        renderAll();
+        return;
+      }
+
+      await addDoc(collection(db, "contributions"), {
+        memberName: entry.memberName,
+        amount: Number(entry.amount),
+        date: entry.date,
+        createdAt: serverTimestamp(),
+        createdAtMs: Date.now()
       });
     }
 
-    window.addEventListener('scroll', updateActiveNav, { passive: true });
-    updateActiveNav();
+    async function removeContribution(id) {
+      if (isDemoMode) {
+        contributions = contributions.filter((c) => c.id !== id);
+        localStorage.setItem(DEMO_STORAGE_KEY, JSON.stringify(contributions));
+        renderAll();
+        return;
+      }
+
+      await deleteDoc(doc(db, "contributions", id));
+    }
+
+    async function updateTripTitle(newTitle) {
+      if (isDemoMode) {
+        tripTitle = newTitle;
+        localStorage.setItem(DEMO_TITLE_KEY, newTitle);
+        renderAll();
+        return;
+      }
+
+      await setDoc(doc(db, "settings", "trip"), { title: newTitle }, { merge: true });
+    }
+
+    function initDataSync() {
+      if (isDemoMode) {
+        syncBadge.classList.add("is-demo");
+        syncText.textContent = "Local Demo Mode — Paste Firebase Config for Live Sync";
+        loadDemoData();
+        return;
+      }
+
+      try {
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+
+        // 1. Real-time listener for Trip Settings (Title)
+        onSnapshot(
+          doc(db, "settings", "trip"),
+          (snap) => {
+            rulesBanner.classList.add("hidden");
+            if (snap.exists() && snap.data().title) {
+              tripTitle = snap.data().title;
+            } else {
+              tripTitle = DEFAULT_TRIP_TITLE;
+            }
+            tripTitleDisplay.textContent = tripTitle;
+          },
+          (err) => {
+            console.error("Trip settings listener error:", err);
+            if (err.code === "permission-denied") {
+              rulesBanner.classList.remove("hidden");
+            }
+          }
+        );
+
+        // 2. Real-time listener for Contributions Collection
+        const q = query(collection(db, "contributions"), orderBy("date", "desc"));
+        onSnapshot(
+          q,
+          (snapshot) => {
+            syncBadge.classList.remove("is-demo");
+            syncText.textContent = "Live Sync · Firestore";
+            rulesBanner.classList.add("hidden");
+
+            contributions = snapshot.docs.map((d) => ({
+              id: d.id,
+              ...d.data()
+            }));
+            renderAll();
+          },
+          (error) => {
+            console.error("Firestore sync error:", error);
+            syncBadge.classList.add("is-demo");
+            syncText.textContent = "Sync Error — Check Firestore Rules";
+            if (error.code === "permission-denied") {
+              rulesBanner.classList.remove("hidden");
+            }
+            showToast("Could not connect to Firestore");
+          }
+        );
+      } catch (err) {
+        console.error("Firebase init failed:", err);
+        syncBadge.classList.add("is-demo");
+        syncText.textContent = "Config Error — Running Local Mode";
+        loadDemoData();
+      }
+    }
+
+    /* ========================================================================
+       UI INTERACTIONS & EVENT HANDLERS
+       ======================================================================== */
+    // Toggle Organizer Mode (Unlock with PIN or Lock immediately)
+    organizerToggleBtn.addEventListener("click", () => {
+      if (isOrganizerUnlocked) {
+        isOrganizerUnlocked = false;
+        sessionStorage.removeItem("tour_organizer_unlocked");
+        syncOrganizerUI();
+        showToast("Organizer Mode locked");
+      } else {
+        pinInput.value = "";
+        pinError.classList.add("hidden");
+        pinModal.classList.remove("hidden");
+        setTimeout(() => pinInput.focus(), 50);
+      }
+    });
+
+    pinCancelBtn.addEventListener("click", () => pinModal.classList.add("hidden"));
+
+    pinForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (pinInput.value.trim() === ORGANIZER_PIN) {
+        isOrganizerUnlocked = true;
+        sessionStorage.setItem("tour_organizer_unlocked", "true");
+        pinModal.classList.add("hidden");
+        syncOrganizerUI();
+        showToast("Organizer Mode unlocked");
+      } else {
+        pinError.classList.remove("hidden");
+        pinInput.select();
+      }
+    });
+
+    // Edit Trip Title Modal
+    editTitleBtn.addEventListener("click", () => {
+      if (!isOrganizerUnlocked) return;
+      titleInput.value = tripTitle;
+      titleModal.classList.remove("hidden");
+      setTimeout(() => titleInput.focus(), 50);
+    });
+
+    titleCancelBtn.addEventListener("click", () => titleModal.classList.add("hidden"));
+
+    titleForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const nextTitle = titleInput.value.trim();
+      if (!nextTitle) return;
+      titleModal.classList.add("hidden");
+      try {
+        await updateTripTitle(nextTitle);
+        showToast("Trip title updated");
+      } catch (err) {
+        console.error(err);
+        showToast("Failed to update title");
+      }
+    });
+
+    // Submit New Contribution
+    contributionForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!isOrganizerUnlocked) return;
+
+      const selected = memberSelect.value;
+      const memberName =
+        selected === "__NEW__" ? newMemberInput.value.trim() : selected.trim();
+      const amount = parseFloat(amountInput.value);
+      const date = dateInput.value;
+
+      if (!memberName) {
+        showToast("Please enter a member name");
+        newMemberInput.focus();
+        return;
+      }
+
+      if (!amount || amount <= 0) {
+        showToast("Please enter a valid amount greater than ₹0");
+        amountInput.focus();
+        return;
+      }
+
+      if (!date) {
+        showToast("Please choose a deposit date");
+        dateInput.focus();
+        return;
+      }
+
+      submitBtn.disabled = true;
+      try {
+        await saveContribution({ memberName, amount, date });
+        amountInput.value = "";
+        newMemberInput.value = "";
+        memberSelect.value = memberName;
+        toggleNewMemberField();
+        showToast(`Added ${formatINR(amount)} for ${memberName}`);
+      } catch (err) {
+        console.error("Save error:", err);
+        if (err.code === "permission-denied") {
+          rulesBanner.classList.remove("hidden");
+          showToast("Permission denied — update Firestore Rules");
+        } else {
+          showToast("Error saving deposit");
+        }
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    // Delete Contribution Flow (Event Delegation)
+    historyList.addEventListener("click", (e) => {
+      const btn = e.target.closest(".delete-btn");
+      if (!btn || !isOrganizerUnlocked) return;
+
+      pendingDeleteId = btn.dataset.id;
+      const member = btn.dataset.member;
+      const amount = btn.dataset.amount;
+      deleteModalDesc.textContent = `Remove ${amount} deposit by ${member}? This will update the grand total immediately.`;
+      deleteModal.classList.remove("hidden");
+    });
+
+    deleteCancelBtn.addEventListener("click", () => {
+      pendingDeleteId = null;
+      deleteModal.classList.add("hidden");
+    });
+
+    deleteConfirmBtn.addEventListener("click", async () => {
+      if (!pendingDeleteId || !isOrganizerUnlocked) return;
+      const idToRemove = pendingDeleteId;
+      pendingDeleteId = null;
+      deleteModal.classList.add("hidden");
+
+      try {
+        await removeContribution(idToRemove);
+        showToast("Contribution deleted");
+      } catch (err) {
+        console.error("Delete error:", err);
+        if (err.code === "permission-denied") {
+          rulesBanner.classList.remove("hidden");
+          showToast("Permission denied — update Firestore Rules");
+        } else {
+          showToast("Error deleting entry");
+        }
+      }
+    });
+
+    // Close modals on backdrop click
+    [pinModal, titleModal, deleteModal].forEach((modal) => {
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) modal.classList.add("hidden");
+      });
+    });
+
+    // Initialize UI & Sync
+    syncOrganizerUI();
+    initDataSync();
   </script>
 </body>
 </html>
