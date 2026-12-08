@@ -255,6 +255,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 0.5rem;
       margin-bottom: 1rem;
     }
 
@@ -272,6 +273,30 @@
       padding: 0.2rem 0.55rem;
       border-radius: var(--radius-full);
       border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .history-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-shrink: 0;
+    }
+
+    .clear-filter-btn {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      background-color: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 0.22rem 0.6rem;
+      border-radius: var(--radius-full);
+      transition: all 0.15s ease;
+    }
+
+    .clear-filter-btn:hover {
+      background-color: var(--accent);
+      color: #FFFFFF;
     }
 
     /* ==========================================================================
@@ -355,7 +380,7 @@
     }
 
     /* ==========================================================================
-       7. Member Totals List
+       7. Member Totals List (Interactive Filter Cards)
        ========================================================================== */
     .member-list {
       display: flex;
@@ -364,6 +389,8 @@
     }
 
     .member-row {
+      width: 100%;
+      text-align: left;
       display: flex;
       flex-direction: column;
       gap: 0.5rem;
@@ -371,6 +398,22 @@
       border-radius: var(--radius-md);
       background-color: var(--bg-subtle);
       border: 1px solid var(--border);
+      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .member-row:hover {
+      border-color: #CBD5E1;
+      background-color: #FFFFFF;
+    }
+
+    .member-row:active {
+      transform: scale(0.99);
+    }
+
+    .member-row.is-selected {
+      background-color: var(--accent-soft);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.12);
     }
 
     .member-row-top {
@@ -378,6 +421,23 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
+    }
+
+    .member-right {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-shrink: 0;
+    }
+
+    .member-chevron {
+      color: var(--text-muted);
+      transition: transform 0.15s ease, color 0.15s ease;
+    }
+
+    .member-row.is-selected .member-chevron {
+      color: var(--accent);
+      transform: translateX(2px);
     }
 
     .member-bar-track {
@@ -416,6 +476,12 @@
       justify-content: center;
       flex-shrink: 0;
       text-transform: uppercase;
+    }
+
+    .member-row.is-selected .avatar-circle {
+      background-color: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
     }
 
     .member-info {
@@ -572,12 +638,6 @@
       font-weight: 500;
       color: var(--danger);
       margin-top: 0.4rem;
-    }
-
-    .modal-hint {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      margin-top: 0.45rem;
     }
 
     .rules-banner {
@@ -765,7 +825,7 @@
     <section class="card" aria-label="Member Totals">
       <div class="card-header">
         <h2 class="card-title">Member Contributions</h2>
-        <span class="card-badge">Highest First</span>
+        <span class="card-badge">Tap to filter</span>
       </div>
       <div id="member-totals-list" class="member-list">
         <div class="empty-state">Loading member contributions...</div>
@@ -773,10 +833,13 @@
     </section>
 
     <!-- 4. Contribution History Log -->
-    <section class="card" aria-label="Contribution History">
+    <section id="history-card" class="card" aria-label="Contribution History">
       <div class="card-header">
-        <h2 class="card-title">Contribution History</h2>
-        <span id="history-count-badge" class="card-badge">0</span>
+        <h2 id="history-card-title" class="card-title">Contribution History</h2>
+        <div class="history-header-actions">
+          <button id="clear-filter-btn" type="button" class="clear-filter-btn hidden">Show All</button>
+          <span id="history-count-badge" class="card-badge">0</span>
+        </div>
       </div>
       <div id="history-list" class="history-list">
         <div class="empty-state">No deposits recorded yet.</div>
@@ -792,7 +855,6 @@
       <p class="modal-desc">Enter the family organizer PIN to add or remove contributions.</p>
       <form id="pin-form">
         <input id="pin-input" type="password" inputmode="numeric" maxlength="12" class="form-control" placeholder="Enter PIN" autocomplete="off" required />
-        
         <p id="pin-error" class="modal-error hidden">Incorrect PIN. Please try again.</p>
         <div class="modal-actions">
           <button id="pin-cancel-btn" type="button" class="btn-secondary">Cancel</button>
@@ -878,6 +940,7 @@
     let contributions = [];
     let tripTitle = DEFAULT_TRIP_TITLE;
     let isOrganizerUnlocked = sessionStorage.getItem("tour_organizer_unlocked") === "true";
+    let selectedMemberKey = null; // Stores lowercase member name when filtering history
     let pendingDeleteId = null;
     let db = null;
 
@@ -906,6 +969,9 @@
     const submitBtn = document.getElementById("submit-btn");
 
     const memberTotalsList = document.getElementById("member-totals-list");
+    const historyCard = document.getElementById("history-card");
+    const historyCardTitle = document.getElementById("history-card-title");
+    const clearFilterBtn = document.getElementById("clear-filter-btn");
     const historyList = document.getElementById("history-list");
     const historyCountBadge = document.getElementById("history-count-badge");
 
@@ -1022,12 +1088,17 @@
         const key = cleanName.toLowerCase();
 
         if (!memberMap.has(key)) {
-          memberMap.set(key, { name: cleanName, total: 0, count: 0 });
+          memberMap.set(key, { key, name: cleanName, total: 0, count: 0 });
         }
         const record = memberMap.get(key);
         record.total += amt;
         record.count += 1;
       });
+
+      // Clear filter if the selected member no longer has any entries
+      if (selectedMemberKey && !memberMap.has(selectedMemberKey)) {
+        selectedMemberKey = null;
+      }
 
       // Sort members highest to lowest
       const sortedMembers = Array.from(memberMap.values()).sort((a, b) => b.total - a.total);
@@ -1036,7 +1107,6 @@
       grandTotalDisplay.textContent = formatINR(grandTotal);
       totalMembersMeta.textContent = `${sortedMembers.length} ${sortedMembers.length === 1 ? "Member" : "Members"}`;
       totalDepositsMeta.textContent = `${contributions.length} ${contributions.length === 1 ? "Deposit" : "Deposits"}`;
-      historyCountBadge.textContent = String(contributions.length);
 
       // Update Member Dropdown in Add Form
       const previousChoice = memberSelect.value;
@@ -1061,15 +1131,16 @@
       }
       toggleNewMemberField();
 
-      // Render Member Totals List
+      // Render Clickable Member Totals List
       if (sortedMembers.length === 0) {
         memberTotalsList.innerHTML = `<div class="empty-state">No contributions yet. Unlock Organizer Mode to add the first deposit.</div>`;
       } else {
         memberTotalsList.innerHTML = sortedMembers
           .map((m) => {
             const sharePct = grandTotal > 0 ? Math.min(100, Math.round((m.total / grandTotal) * 100)) : 0;
+            const isSelected = selectedMemberKey === m.key;
             return `
-            <div class="member-row">
+            <button type="button" class="member-row ${isSelected ? "is-selected" : ""}" data-member-key="${escapeHTML(m.key)}" aria-pressed="${isSelected}">
               <div class="member-row-top">
                 <div class="member-left">
                   <div class="avatar-circle" aria-hidden="true">${escapeHTML(getInitials(m.name))}</div>
@@ -1078,12 +1149,17 @@
                     <div class="member-count">${m.count} ${m.count === 1 ? "deposit" : "deposits"} · ${sharePct}% of pool</div>
                   </div>
                 </div>
-                <div class="member-amount">${formatINR(m.total)}</div>
+                <div class="member-right">
+                  <div class="member-amount">${formatINR(m.total)}</div>
+                  <svg class="icon member-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                  </svg>
+                </div>
               </div>
               <div class="member-bar-track" aria-hidden="true">
                 <div class="member-bar-fill" style="width: ${sharePct}%"></div>
               </div>
-            </div>
+            </button>
           `;
           })
           .join("");
@@ -1094,11 +1170,28 @@
     }
 
     function renderHistory() {
+      // Filter by selected member if active
+      const filteredEntries = selectedMemberKey
+        ? contributions.filter(
+            (item) => (item.memberName || "Unknown").trim().toLowerCase() === selectedMemberKey
+          )
+        : contributions;
+
       // Sort reverse-chronological by date string, then createdAtMs
-      const sortedHistory = [...contributions].sort((a, b) => {
+      const sortedHistory = [...filteredEntries].sort((a, b) => {
         if (b.date !== a.date) return b.date.localeCompare(a.date);
         return (b.createdAtMs || 0) - (a.createdAtMs || 0);
       });
+
+      historyCountBadge.textContent = String(sortedHistory.length);
+
+      if (selectedMemberKey && sortedHistory.length > 0) {
+        historyCardTitle.textContent = `${sortedHistory[0].memberName.trim()}'s History`;
+        clearFilterBtn.classList.remove("hidden");
+      } else {
+        historyCardTitle.textContent = "Contribution History";
+        clearFilterBtn.classList.add("hidden");
+      }
 
       if (sortedHistory.length === 0) {
         historyList.innerHTML = `<div class="empty-state">No deposits recorded yet.</div>`;
@@ -1131,6 +1224,28 @@
         .join("");
     }
 
+    // Member Row Click: Filter History by Selected Member (or toggle off)
+    memberTotalsList.addEventListener("click", (e) => {
+      const row = e.target.closest(".member-row");
+      if (!row) return;
+
+      const clickedKey = row.dataset.memberKey;
+      if (selectedMemberKey === clickedKey) {
+        selectedMemberKey = null;
+        renderAll();
+      } else {
+        selectedMemberKey = clickedKey;
+        renderAll();
+        historyCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    });
+
+    // Clear Filter Button
+    clearFilterBtn.addEventListener("click", () => {
+      selectedMemberKey = null;
+      renderAll();
+    });
+
     function toggleNewMemberField() {
       if (memberSelect.value === "__NEW__") {
         newMemberGroup.classList.remove("hidden");
@@ -1161,7 +1276,6 @@
           contributions = [];
         }
       } else {
-        // Seed initial sample entries so family members immediately see how it works
         const today = getTodayLocalISO();
         contributions = [
           { id: "demo-1", memberName: "Arun", amount: 15000, date: today, createdAtMs: Date.now() - 2000 },
